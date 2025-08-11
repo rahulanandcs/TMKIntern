@@ -1,0 +1,570 @@
+body{
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: whitesmoke;
+  overflow-x: hidden;
+}
+body #header {
+  align-self: stretch;
+  z-index: 25;
+}
+main {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+#header{
+  background: #F5E9DC;
+  z-index: 10;
+  position: relative;
+}
+#header::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  left: 0;
+  width: 100%;
+  height: 20px;
+  pointer-events: none;
+  z-index: -1;
+}
+#navbarRoot{
+  position: relative;
+  z-index: 2;
+  container-type: inline-size;
+}
+#navbar
+{
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#navbar a {
+  text-decoration: none;
+}
+#nav-left {
+  flex: 0 0 auto;
+  padding: 1rem;
+  padding-left: 3rem;
+}
+#nav-left a{
+  text-decoration: none;
+  font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  color: #0A1D37;
+  font-weight: bold;
+  font-size: 1.3rem;
+  cursor:pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+
+#otherPages{
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+.navItems{
+  white-space: nowrap;
+  font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  color: #0A1D37;
+  font-weight: bold;
+  font-size: 1.2rem;
+  cursor:pointer;
+  text-decoration: none;
+  padding: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1; /* prevent vertical jumpiness */
+  transition: color .4s ease;
+}
+.navItems:hover{
+  color: rgb(37, 82, 145);
+}
+
+
+
+.contactInfoContainer {
+  align-self: stretch;
+  width: 100%;
+  padding: 1rem;
+  text-align: center;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  background-color: black;
+  margin: 0;
+  box-sizing: border-box;
+}
+.contactInfo {
+  font-size: 1.2rem;
+  color: #F5E9DC;
+  font-weight: 630;
+  margin: 0;
+  transition: color 0.3s ease;
+}
+.contactInfo:hover {
+  color: #F5E9DC;
+}
+
+
+
+.headerContainer{
+  width: 100%;
+  text-align: center;
+  font-size: 30px;
+  font-weight: 700;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+
+
+.search-container {
+  position: relative;
+  width: 50vw; 
+  margin: 0 auto;
+}
+
+#searchInput {
+  padding: 12px 80px 12px 12px;
+  width: 100%;
+  border: 4px solid #001C57;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  background-color: #E2E8ED;
+  border-radius: 60px;
+  font-size: 18px;
+  box-sizing: border-box;
+}
+
+#searchBtn {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  padding: 16px 20px;
+  background-color: #001C57;
+  color: white;
+  border: none;
+  border-radius: 60px 60px 60px 60px; /* rounded on left side only */
+  cursor: pointer;
+  font-size: 18px;
+  box-sizing: border-box;
+}
+
+#searchBtn:hover {
+  background-color: #001c57db;
+}
+
+
+
+.eventsSection {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 3rem;
+    gap: 2rem;
+    padding: 1rem 1rem;
+    height: 0;
+    overflow: hidden;
+    transition: height 0.5s ease;
+}
+.eventsSection.active {
+    height: auto; /* We'll set height dynamically in JS */
+}
+.eventCard {
+    position: relative;
+    width: 300px;
+}
+.eventCard {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    background: #fffdf8;
+    border: 1px solid #d8ccc1;
+    padding: 1.5rem;
+    padding-top: .5rem;
+    border-radius: 12px;
+    box-shadow:
+        2px 2px 8px rgba(0, 0, 0, 0.1),
+        inset 0 0 0 1px #f8f1e9;
+    font-family: 'Gill Sans', sans-serif;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    z-index: 1;
+}
+.eventsSection.active .eventCard {
+    opacity: 1;
+}
+.eventCard::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    border-top: 40px solid #F5E9DC;
+    border-left: 40px solid transparent;
+    border-radius: 0 12px 0 0;
+}
+.eventCard:hover {
+    transform: translateY(-5px);
+    box-shadow:
+        4px 8px 16px rgba(0, 0, 0, 0.15), 
+        inset 0 0 0 1px #f8f1e9;
+}
+
+.cardHeader{
+  font-weight: bold;
+  color: black;
+}
+.eventCard p {
+    font-size: 1.2rem;
+    color: #000000;
+    line-height: 1.4;
+}
+.bioImageContainer{
+  display: flex;
+  justify-content: center;
+  align-self: center;
+  text-align: center;
+  margin: 0;
+  overflow: hidden;
+  position: relative;
+}
+.bioImageContainerEdit{     
+    height: 230px;   
+    overflow: hidden;
+    position: relative;
+}
+.windowsImg{
+    width: 100%;
+    pointer-events: none;
+    user-select: none;
+}
+.docsImg{
+    width: 83%;
+    pointer-events: none;
+    user-select: none;
+}
+.firefoxImg{
+    width: 33%;
+    margin-bottom: .5rem;
+    justify-content: center;
+    pointer-events: none;
+    user-select: none;
+}
+.gmailImg{
+    width: 48.5%;
+    margin-top: .5rem;
+    margin-bottom: 1rem;
+    pointer-events: none;
+    user-select: none;
+}
+.ISImg{
+    width: 72%;
+    margin-bottom: 1rem;
+    pointer-events: none;
+    user-select: none;
+}
+.scamImg{
+    width: 70%;
+    margin-bottom: 1rem;
+    pointer-events: none;
+    user-select: none;
+}
+.signUp{
+    color: rgb(255, 255, 255);
+    padding-top: 7px;
+    padding-bottom: 7px;
+    margin-left: 1rem;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 1.2em;
+    font-weight: 600;
+}
+.signUpButton{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 60px; 
+    padding-right: 1em;
+    border-radius: 90px;
+    background-color: #001C57;
+    transition: all 0.3s ease;
+}
+.signUpButton:hover{
+    background-color: #224082;
+    transform: scale(103%);
+}
+
+
+
+
+
+
+
+
+
+
+@media (max-width: 500px) {
+  #navbar {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+
+
+
+@media (max-width: 1120px) {
+#otherPages {
+  position: static; /* override absolute */
+  transform: none;  /* cancel desktop centering */
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  }
+}
+
+@media (max-width: 900px) {
+.navItems{
+  white-space: nowrap;
+  font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  color: #fffdfa;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor:pointer;
+  text-decoration: none;
+  padding: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1; 
+}
+}
+
+@media (max-width: 820px) {
+  #navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0.5rem 1rem;
+  }
+
+  #otherPages {
+    position: static; 
+    transform: none;  
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+
+  }
+
+  a.navItems {
+    padding: 0.5rem 0;
+    width: 100%;
+  }
+
+  #nav-left {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding-left: 0;
+    margin-bottom: -1rem;     
+  }
+}
+@media (max-width: 600px) {
+  .ctaBtn {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (max-width: 500px) {
+  .ctaBookmark {
+    width: 95%;
+    max-width: none;
+    padding: 1.5rem 1rem 2.5rem;
+    margin-top: -4rem; 
+    border-radius: 0.75rem 0.75rem 0 0;
+  }
+
+  .ctaBookmark h2 {
+    font-size: 1.3rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .ctaSubtitle {
+    font-size: 0.9rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .ctaButtons {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .ctaBtn {
+    font-size: 0.95rem;
+    padding: 0.5rem 1rem;
+    width: 100%;
+    text-align: center;
+  }
+
+  .ctaBookmark::after {
+    border-left: 1rem solid transparent;
+    border-right: 1rem solid transparent;
+    border-top: 1.2rem solid #8da683;
+  }
+}
+@media (max-width: 400px) {
+  .ctaBookmark {
+    width: 95%;            
+    max-width: none;       
+    padding: 1rem 1rem 2rem; 
+    margin-top: -3rem;     
+    border-radius: 0.75rem 0.75rem 0 0;
+  }
+
+  .ctaBookmark h2 {
+    font-size: 1.2rem;     
+    margin-bottom: 0.3rem;
+  }
+
+  .ctaSubtitle {
+    font-size: 0.85rem;    
+    margin-bottom: 1rem;
+  }
+
+  .ctaButtons {
+    flex-direction: column; 
+    gap: 0.5rem;
+  }
+
+  .ctaBtn {
+    font-size: 0.9rem;
+    padding: 0.4rem 1rem;
+    width: 100%;
+    text-align: center;
+  }
+}
+@media (max-width: 650px) {
+  .ctaBookmark {
+    width: 90% !important;          
+    max-width: 320px !important;    
+    padding: 1.2rem 1rem 2rem !important; 
+    margin-top: -3rem !important;  
+    border-radius: 0.75rem 0.75rem 0 0 !important;
+    font-size: 0.9rem !important;   
+  }
+
+  .ctaBookmark h2 {
+    font-size: 1.3rem !important;   
+    margin-bottom: 0.3rem !important;
+  }
+
+  .ctaSubtitle {
+    font-size: 0.85rem !important;  
+    margin-bottom: 1rem !important;
+  }
+  
+  .ctaButtons {
+    display: flex !important;
+    flex-direction: column !important; 
+    gap: 0.6rem !important;             
+    width: 100% !important;
+    padding: 0 1rem;
+  }
+
+  .ctaBtn {
+    width: 90% !important;           
+    padding: 0.6rem 1rem !important;  
+    font-size: 1rem !important;       
+    border-radius: 8px !important;    
+    box-sizing: border-box !important;
+    text-align: center !important;
+  }
+}
+
+
+@media (max-width: 1400px)
+{
+  .imgOverlay{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    pointer-events: none;
+    user-select: none;
+    transform: none;
+  }
+  #innerText h2{
+    -webkit-text-stroke: 1px black;  /* outline thickness and color */
+    text-stroke: 1px black;
+  }
+}
+
+  
+@media (max-width: 600px) {
+  .imgOverlay {
+    object-position: center top; /* Show top part of image */
+    height: 100%;
+    min-width: 100%;
+}
+
+.profileContainer {
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    padding: 1rem;
+    padding-bottom: 5rem;
+  }
+
+  .lleft,
+  .rright {
+    flex: 1 1 100%;
+    min-width: unset; /* allow full shrinking */
+    padding: 0;
+  }
+
+  .verticalBannerContainer {
+    flex-direction: row; /* or column if you want vertical stacking */
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0;
+  }
+
+  .banner {
+    width: 80px;
+    height: 200px;
+    transform: none !important; /* remove stagger effect for small screens */
+  }
+
+  .content {
+    padding: 0;
+    text-align: center;
+  }
+
+  .profile img {
+    height: auto;
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .profile h2 {
+    font-size: 1.5rem;
+  }
+
+  .profile p {
+    font-size: 1rem;
+  }
+
+}

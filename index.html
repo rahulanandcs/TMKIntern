@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>TMK</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="mobile-web-app-capable" content="yes">
+        <link rel="icon"  href="images/tmk FINAL logo.png">
+        <link rel="stylesheet" href="style.css">
+        <script src="https://kit.fontawesome.com/c453ab086d.js" crossorigin="anonymous"></script>
+    </head>
+    <body>
+        <header id="header">
+            <div id="navbarRoot">
+                <nav id="navbar">
+                    <div id="nav-left">
+                        <a href="/">
+                            TECH ME KID
+                        </a>
+                    </div>
+                    <div id="otherPages">
+                        <a rel="noopener noreferrer" class="navItems">
+                            HOME
+                        </a>
+                        <a rel="noopener noreferrer" class="navItems">
+                            ABOUT
+                        </a>
+                        <a href="index.html" rel="noopener noreferrer" class="navItems">
+                           EVENTS
+                        </a>
+                        <a rel="noopener noreferrer" class="navItems">
+                           CONTACT
+                        </a>
+                        <a rel="noopener noreferrer" class="navItems">
+                           PICTURES
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </header>
+
+
+        <main>
+            <div class="contactInfoContainer">
+                <p class="contactInfo">Email: techmekid@gmail.com</p>
+            </div>
+
+            <div class="headerContainer">
+                <p>FIND EVENTS NEAR YOU!</p>
+            </div>
+
+
+
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Enter Zip Code or State">
+                <button id="searchBtn">
+                    <i class="fa-solid fa-magnifying-glass" style="color: #f5f5f5;"></i>
+                </button>
+            </div>
+
+
+            
+            <section class="eventsSection" id="eventsSection">
+
+                <div class="eventCard">
+                    <p class="cardHeader">Grasping Operating Systems</p>
+                    <p><i class="fa-solid fa-location-dot" style="color: #b92727;"></i> San Francisco, CA</p>
+                    <p>Tuesday, July 29</p>
+                    <p>6:00pm - 7:00pm</p>
+                    <div class="bioImageContainer">
+                        <img src="images/windows10Logo.png" class="windowsImg">
+                    </div>
+                    <div class="signUpButton">
+                        <h5 class="signUp">Sign Up!</h5>
+                    </div>
+                </div>
+
+                <div class="eventCard">
+                    <p class="cardHeader">Learning to Use Google Docs</p>
+                    <p><i class="fa-solid fa-location-dot" style="color: #b92727;"></i> San Francisco, CA</p>
+                    <p>Wednesday, July 30</p>
+                    <p>7:00pm - 8:00pm </p>
+                    <div class="bioImageContainer">
+                        <img src="images/transDocsLogoCrop.png" class="docsImg">
+                    </div>
+                    <div class="signUpButton">
+                        <h5 class="signUp">Sign Up!</h5>
+                    </div>
+                </div>
+
+                <div class="eventCard">
+                    <p class="cardHeader">Best Internet Browsers</p>
+                    <p><i class="fa-solid fa-location-dot" style="color: #b92727;"></i> San Francisco, CA</p>
+                    <p>Thursday, July 31</p>
+                    <p>5:00pm - 6:00pm</p>
+                    <div class="bioImageContainer">
+                        <img src="images/firefoxLogo.png" class="firefoxImg">
+                    </div>
+                    <div class="signUpButton">
+                        <h5 class="signUp">Sign Up!</h5>
+                    </div>
+                </div>
+
+                <div class="eventCard">
+                    <p class="cardHeader">Learning to Use Gmail</p>
+                    <p><i class="fa-solid fa-location-dot" style="color: #b92727;"></i> San Francisco, CA</p>
+                    <p>Friday, August 1</p>
+                    <p>5:00pm - 6:00pm</p>
+                    <div class="bioImageContainer">
+                        <img src="images/gmailLogo.png" class="gmailImg">
+                    </div>
+                    <div class="signUpButton">
+                        <h5 class="signUp">Sign Up!</h5>
+                    </div>
+                </div>
+
+                <div class="eventCard">
+                    <p class="cardHeader">Understanding Internet Safety</p>
+                    <p><i class="fa-solid fa-location-dot" style="color: #b92727;"></i> San Francisco, CA</p>
+                    <p>Saturday, August 2</p>
+                    <p>6:00pm - 7:00pm</p>
+                    <div class="bioImageContainer">
+                        <img src="images/internetSafetyLogo.png" class="ISImg">
+                    </div>
+                    <div class="signUpButton">
+                        <h5 class="signUp">Sign Up!</h5>
+                    </div>
+                </div>
+
+                <div class="eventCard">
+                    <p class="cardHeader">Learning to Avoid Scams</p>
+                    <p><i class="fa-solid fa-location-dot" style="color: #b92727;"></i> San Francisco, CA</p>
+                    <p>Sunday, August 3</p>
+                    <p>7:00pm - 8:00pm </p>
+                    <div class="bioImageContainer">
+                        <img src="images/scamLogo.png" class="scamImg">
+                    </div>
+                    <div class="signUpButton">
+                        <h5 class="signUp">Sign Up!</h5>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+        <script>
+            const searchInput = document.getElementById('searchInput');
+            const searchBtn = document.getElementById('searchBtn');
+            const eventsSection = document.getElementById('eventsSection');
+
+            // Start hidden:
+            eventsSection.style.height = '0';
+            eventsSection.style.overflow = 'hidden';
+            eventsSection.style.display = 'none';
+
+            searchBtn.addEventListener('click', () => {
+            const query = searchInput.value.trim().toUpperCase();
+
+            if (query === "CA") {
+                eventsSection.style.display = 'flex';  // or 'block' if you prefer
+
+                // Reset height to 0 to trigger animation from collapsed
+                eventsSection.style.height = '0px';
+
+                // Force reflow so transition triggers
+                void eventsSection.offsetWidth;
+
+                // Animate to full height
+                const fullHeight = eventsSection.scrollHeight + 'px';
+                eventsSection.style.height = fullHeight;
+
+                // Fade in cards by adding class
+                eventsSection.classList.add('active');
+
+                // After transition, set height to auto for responsiveness
+                eventsSection.addEventListener('transitionend', function handler(e) {
+                if (e.propertyName === 'height') {
+                    eventsSection.style.height = 'auto';
+                    eventsSection.removeEventListener('transitionend', handler);
+                }
+                });
+            } else {
+                // Animate collapse
+                // Set explicit height first to current height to trigger transition
+                eventsSection.style.height = eventsSection.scrollHeight + 'px';
+
+                // Force reflow
+                void eventsSection.offsetWidth;
+
+                // Animate height to zero
+                eventsSection.style.height = '0px';
+
+                // Fade out cards
+                eventsSection.classList.remove('active');
+
+                eventsSection.addEventListener('transitionend', function handler(e) {
+                if (e.propertyName === 'height') {
+                    eventsSection.style.display = 'none';
+                    eventsSection.removeEventListener('transitionend', handler);
+                }
+                });
+            }
+            });
+
+        </script>
+    </body>
+</html>
